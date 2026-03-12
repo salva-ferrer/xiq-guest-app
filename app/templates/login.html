@@ -1,11 +1,37 @@
-
 {% extends 'base.html' %}
+{% block title %}{{ t('login') }} — {{ config.organization_name }}{% endblock %}
 {% block content %}
-<h2>{{ t('login') }}</h2>
-<form method="post">
-<input name="username" placeholder="{{ t('username') }}"><br>
-<input name="password" type="password" placeholder="{{ t('password') }}"><br>
-<button>{{ t('login') }}</button>
-</form>
-{% if error_key %}<p>{{ t(error_key) }}</p>{% endif %}
+<div class="login-wrap">
+  <div class="login-card">
+    {% if config.logo_url %}
+    <div class="login-card__logo">
+      <img src="{{ config.logo_url }}" alt="{{ config.organization_name }}">
+    </div>
+    {% else %}
+    <div class="login-card__org">{{ config.organization_name }}</div>
+    {% endif %}
+
+    <div class="login-card__title">{{ t('login') }}</div>
+
+    {% if error_key %}
+    <div class="alert alert--error">{{ t(error_key) }}</div>
+    {% endif %}
+
+    <form method="post" action="/login" class="form-stack">
+      <div class="field">
+        <label class="field-label field-label--required" for="username">{{ t('username') }}</label>
+        <input class="field-input" type="text" id="username" name="username"
+               autocomplete="username" required autofocus>
+      </div>
+      <div class="field">
+        <label class="field-label field-label--required" for="password">{{ t('password') }}</label>
+        <input class="field-input" type="password" id="password" name="password"
+               autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn--primary btn--full" style="margin-top:8px;">
+        {{ t('login') }}
+      </button>
+    </form>
+  </div>
+</div>
 {% endblock %}

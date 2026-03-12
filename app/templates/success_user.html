@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}{{ t('page_title_success') }} — {{ config.organization_name }}{% endblock %}
+{% block content %}
+<div class="page page--narrow">
+  <div class="form-card">
+
+    {% if error %}
+    <div class="alert alert--warning">{{ error }}</div>
+    {% endif %}
+
+    <div class="success-screen">
+      <div class="success-icon">✓</div>
+      <div class="success-heading">{{ t('page_title_success') }}</div>
+      <div class="success-subheading">{{ t('success_subheading') }}</div>
+      <div class="success-email">{{ last_guest.email_address }}</div>
+      <div class="success-group">{{ last_guest.guest_name }} · {{ last_guest.group_name }}</div>
+
+      <div class="success-script">
+        <div class="success-script__label">{{ t('success_script_label') }}</div>
+        <div class="success-script__body">
+          "{{ t('success_script_body').format(organization_name=config.organization_name) }}"
+        </div>
+      </div>
+
+      <a href="/users/create" class="btn btn--primary">{{ t('btn_new') }}</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

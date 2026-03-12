@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>{{ subject }}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f4f4f4;font-family:Arial,Helvetica,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f4f4;padding:20px 0;">
+    <tr><td align="center">
+      <table width="600" cellpadding="0" cellspacing="0"
+             style="max-width:600px;width:100%;background-color:#ffffff;border-radius:8px;overflow:hidden;border:1px solid #e0e0e0;">
+
+        <!-- Header bar -->
+        <tr>
+          <td style="background-color:{{ config.primary_color }};padding:24px 32px;">
+            {% if config.logo_url %}
+              <img src="{{ config.logo_url }}" alt="{{ config.organization_name }}"
+                   style="height:40px;display:block;border:0;">
+            {% else %}
+              <span style="color:#ffffff;font-size:20px;font-weight:bold;font-family:Arial,sans-serif;">
+                {{ config.organization_name }}
+              </span>
+            {% endif %}
+          </td>
+        </tr>
+
+        <!-- Greeting -->
+        <tr>
+          <td style="padding:32px 32px 0 32px;">
+            <p style="margin:0;font-size:22px;font-weight:bold;color:#1a1a1a;font-family:Arial,sans-serif;">
+              {{ s['email_greeting'].format(guest_name=guest_name) }}
+            </p>
+            <p style="margin:12px 0 0 0;font-size:15px;color:#555555;font-family:Arial,sans-serif;">
+              {{ s['email_body_intro'] }}
+            </p>
+          </td>
+        </tr>
+
+        <!-- Credentials box -->
+        <tr>
+          <td style="padding:24px 32px;">
+            <table width="100%" cellpadding="0" cellspacing="0"
+                   style="background-color:#f8f4ff;border:2px solid {{ config.primary_color }};border-radius:8px;">
+              <tr>
+                <td style="padding:20px 24px;">
+                  <p style="margin:0 0 6px 0;font-size:11px;text-transform:uppercase;
+                            letter-spacing:0.08em;color:#888888;font-family:Arial,sans-serif;">
+                    {{ s['email_label_network'] }}
+                  </p>
+                  <p style="margin:0 0 20px 0;font-size:18px;font-weight:bold;color:#1a1a1a;
+                            font-family:Arial,sans-serif;">
+                    {{ config.wifi_ssid }}
+                  </p>
+                  <p style="margin:0 0 6px 0;font-size:11px;text-transform:uppercase;
+                            letter-spacing:0.08em;color:#888888;font-family:Arial,sans-serif;">
+                    {{ s['email_label_password'] }}
+                  </p>
+                  <p style="margin:0;font-size:28px;font-weight:bold;letter-spacing:0.12em;
+                            color:{{ config.primary_color }};
+                            font-family:'Courier New',Courier,monospace;">
+                    {{ password }}
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Connection steps -->
+        <tr>
+          <td style="padding:0 32px 24px 32px;">
+            <p style="margin:0 0 14px 0;font-size:15px;font-weight:bold;color:#1a1a1a;
+                      font-family:Arial,sans-serif;">
+              {{ s['email_connect_heading'] }}
+            </p>
+            {% for step_text in [s['email_step_1'],
+                                  s['email_step_2'].format(ssid=config.wifi_ssid),
+                                  s['email_step_3']] %}
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:8px;">
+              <tr>
+                <td width="32" valign="top" style="padding-top:1px;">
+                  <span style="display:inline-block;width:24px;height:24px;
+                               background-color:{{ config.primary_color }};border-radius:50%;
+                               text-align:center;line-height:24px;color:#ffffff;
+                               font-size:12px;font-weight:bold;font-family:Arial,sans-serif;">
+                    {{ loop.index }}
+                  </span>
+                </td>
+                <td style="font-size:14px;color:#333333;padding-top:3px;
+                           font-family:Arial,sans-serif;">
+                  {{ step_text }}
+                </td>
+              </tr>
+            </table>
+            {% endfor %}
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td style="background-color:#f4f4f4;padding:18px 32px;border-top:1px solid #eeeeee;">
+            <p style="margin:0;font-size:12px;color:#999999;text-align:center;
+                      font-family:Arial,sans-serif;">
+              {{ s['email_footer'] }}<br>
+              <strong>{{ config.organization_name }}</strong>
+            </p>
+          </td>
+        </tr>
+
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>

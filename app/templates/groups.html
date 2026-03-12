@@ -1,10 +1,20 @@
-
 {% extends 'base.html' %}
+{% block title %}{{ t('user_groups') }} — {{ config.organization_name }}{% endblock %}
 {% block content %}
-<h2>{{ t('user_groups') }}</h2>
-<ul>
-{% for g in groups %}
-<li>{{g.name}} ({{ t('id') }}: {{g.id}})</li>
-{% endfor %}
-</ul>
+<div class="page">
+  <div class="page-header">
+    <div class="page-header__title">{{ t('user_groups') }}</div>
+  </div>
+
+  <div class="group-list">
+    {% for g in groups %}
+    <div class="group-chip">
+      {{ g.name }}
+      <span class="group-chip__id">#{{ g.id }}</span>
+    </div>
+    {% else %}
+    <span class="text-muted">No groups found.</span>
+    {% endfor %}
+  </div>
+</div>
 {% endblock %}

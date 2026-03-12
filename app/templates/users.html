@@ -1,23 +1,49 @@
-
 {% extends 'base.html' %}
+{% block title %}{{ t('users') }} — {{ config.organization_name }}{% endblock %}
 {% block content %}
-<h2>{{ t('users') }}</h2>
-<a href="/users/create">{{ t('create_user') }}</a><br><br>
-<table>
-<tr><th>{{ t('id') }}</th><th>{{ t('username') }}</th><th>{{ t('email') }}</th><th>{{ t('phone') }}</th><th>{{ t('actions') }}</th></tr>
-{% for u in users %}
-<tr>
-<td>{{u.id}}</td>
-<td>{{u.user_name}}</td>
-<td>{{u.email_address}}</td>
-<td>{{u.phone_number}}</td>
-<td>
-<form method="post" action="/users/delete">
-<input type="hidden" name="user_id" value="{{u.id}}">
-<button>{{ t('delete') }}</button>
-</form>
-</td>
-</tr>
-{% endfor %}
-</table>
+<div class="page">
+  <div class="toolbar">
+    <div class="page-header">
+      <div class="page-header__title">{{ t('users') }}</div>
+    </div>
+    <a href="/users/create" class="btn btn--primary">+ {{ t('create_user') }}</a>
+  </div>
+
+  <div class="data-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>{{ t('name') }}</th>
+          <th>{{ t('username') }}</th>
+          <th>{{ t('email') }}</th>
+          <th>{{ t('phone') }}</th>
+          <th>{{ t('id') }}</th>
+          <th>{{ t('actions') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td>{{ u.name or '—' }}</td>
+          <td><span class="cell-mono">{{ u.user_name }}</span></td>
+          <td>{{ u.email_address or '—' }}</td>
+          <td>{{ u.phone_number or '—' }}</td>
+          <td><span class="cell-mono">{{ u.id }}</span></td>
+          <td>
+            <form method="post" action="/users/delete"
+                  onsubmit="return confirm('Delete {{ u.user_name }}?')">
+              <input type="hidden" name="user_id" value="{{ u.id }}">
+              <button type="submit" class="btn btn--danger">{{ t('delete') }}</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="6" class="data-table__empty">No users found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
 {% endblock %}

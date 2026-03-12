@@ -1,28 +1,123 @@
-
 {% extends 'base.html' %}
+{% block title %}{{ t('page_title_create') }} — {{ config.organization_name }}{% endblock %}
 {% block content %}
-<h2>{{ t('create_user') }}</h2>
-<form method="post">
-<select name="user_group_id">
-{% for g in groups %}
-<option value="{{g.id}}">{{g.name}}</option>
-{% endfor %}
-</select><br>
-<input name="user_name" placeholder="{{ t('username') }}"><br>
-<input name="name" placeholder="{{ t('name') }}"><br>
-<input name="email_address" placeholder="{{ t('email') }}"><br>
-<input name="phone_number" placeholder="{{ t('phone') }}"><br>
+<div class="page page--narrow">
+  <div class="form-card">
+    <div class="form-card__title">{{ t('page_title_create') }}</div>
+    <div class="form-card__subtitle">{{ t('page_subtitle_create') }}</div>
 
-<label><input type="radio" name="password_choice" value="auto" checked>
-{{ t('auto_password') }}</label>
+    {% if email_error %}
+    <div class="alert alert--error">{{ email_error }}</div>
+    {% endif %}
 
-<label><input type="radio" name="password_choice" value="manual">
-{{ t('manual') }}</label>
+    <form method="post" action="/users/create" class="form-stack">
 
-<input name="password_manual" placeholder="{{ t('manual_password') }}"><br>
+      <!-- Access Group -->
+      <div class="field">
+        <label class="field-label field-label--required" for="user_group_id">
+          {{ t('label_user_group') }}
+        </label>
+        <select name="user_group_id" id="user_group_id" class="field-input" required>
+          {% for g in groups %}
+          <option value="{{ g.id }}"
+            {% if prefill and prefill.user_group_id == g.id %}selected{% endif %}>
+            {{ g.name }}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
 
-<label><input type="checkbox" name="send_email_flag" value="yes"> {{ t('notify_email') }}</label><br>
+      <!-- Guest Name + Email -->
+      <div class="form-row">
+        <div class="field">
+          <label class="field-label field-label--required" for="guest_name">
+            {{ t('label_guest_name') }}
+          </label>
+          <input type="text" name="guest_name" id="guest_name" class="field-input"
+                 value="{{ prefill.guest_name if prefill else '' }}" required>
+        </div>
+        <div class="field">
+          <label class="field-label field-label--required" for="email_address">
+            {{ t('label_email') }}
+          </label>
+          <input type="email" name="email_address" id="email_address" class="field-input"
+                 value="{{ prefill.email_address if prefill else '' }}" required>
+        </div>
+      </div>
 
-<button>{{ t('submit') }}</button>
-</form>
+      <!-- Organization + Visit Purpose -->
+      <div class="form-row">
+        <div class="field">
+          <label class="field-label" for="organization">
+            {{ t('label_organization') }}
+            <span class="optional-tag">{{ t('label_optional') }}</span>
+          </label>
+          <input type="text" name="organization" id="organization"
+                 class="field-input field-input--optional"
+                 value="{{ prefill.organization if prefill and prefill.organization else '' }}">
+        </div>
+        <div class="field">
+          <label class="field-label" for="visit_purpose">
+            {{ t('label_visit_purpose') }}
+            <span class="optional-tag">{{ t('label_optional') }}</span>
+          </label>
+          <input type="text" name="visit_purpose" id="visit_purpose"
+                 class="field-input field-input--optional"
+                 value="{{ prefill.visit_purpose if prefill and prefill.visit_purpose else '' }}">
+        </div>
+      </div>
+
+      <!-- Collapsible additional details -->
+      <div class="details-toggle" id="details-toggle" onclick="toggleDetails()" role="button" tabindex="0">
+        <div class="details-toggle__line"></div>
+        <span class="details-toggle__label" id="details-label">{{ t('label_additional_details') }}</span>
+        <div class="details-toggle__line"></div>
+      </div>
+
+      <div class="details-panel" id="details-panel"
+           {% if prefill and (prefill.phone_number or prefill.description) %}style="display:block"{% endif %}>
+        <div class="form-row">
+          <div class="field">
+            <label class="field-label" for="phone_number">
+              {{ t('label_phone') }}
+              <span class="optional-tag">{{ t('label_optional') }}</span>
+            </label>
+            <input type="tel" name="phone_number" id="phone_number"
+                   class="field-input field-input--optional"
+                   value="{{ prefill.phone_number if prefill and prefill.phone_number else '' }}">
+          </div>
+          <div class="field">
+            <label class="field-label" for="description">
+              {{ t('label_description') }}
+              <span class="optional-tag">{{ t('label_optional') }}</span>
+            </label>
+            <input type="text" name="description" id="description"
+                   class="field-input field-input--optional"
+                   value="{{ prefill.description if prefill and prefill.description else '' }}">
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn--primary" style="margin-top:8px;">
+        {{ t('btn_review') }}
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+  var open = {{ 'true' if prefill and (prefill.phone_number or prefill.description) else 'false' }};
+  var labelOpen = {{ t('label_additional_details_open') | tojson }};
+  var labelClosed = {{ t('label_additional_details') | tojson }};
+  function toggleDetails() {
+    open = !open;
+    document.getElementById('details-panel').style.display = open ? 'block' : 'none';
+    var lbl = document.getElementById('details-label');
+    lbl.textContent = open ? labelOpen : labelClosed;
+    lbl.className = open ? 'details-toggle__label details-toggle__label--open' : 'details-toggle__label';
+  }
+  document.getElementById('details-toggle').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleDetails(); }
+  });
+</script>
 {% endblock %}

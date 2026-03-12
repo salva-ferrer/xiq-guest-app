@@ -1,26 +1,59 @@
-
+<!DOCTYPE html>
 <html lang="{{ request.state.locale }}">
 <head>
-<link rel="stylesheet" href="/static/css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ config.organization_name }}{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <style>
+    :root {
+      --color-primary:       {{ config.primary_color }};
+      --color-primary-hover: color-mix(in srgb, {{ config.primary_color }} 85%, #000);
+      --color-primary-light: color-mix(in srgb, {{ config.primary_color }} 10%, #fff);
+      --color-header:        {{ config.header_color }};
+    }
+  </style>
 </head>
 <body>
-<header>
-<img src="/static/img/avtn_logo.png" height="50">
-<nav>
-<a href="/">{{ t('home') }}</a> |
-<a href="/groups">{{ t('groups') }}</a> |
-<a href="/users">{{ t('users') }}</a> |
-<a href="/test_smtp">{{ t('test_smtp') }}</a>
-</nav>
-<form method="post" action="/set-locale" class="locale-selector">
-  <input type="hidden" name="next" value="{{ request.url.path }}">
-  <label for="locale">{{ t('language') }}</label>
-  <select id="locale" name="locale" onchange="this.form.submit()">
-    {% for locale in available_locales %}
-      <option value="{{ locale }}" {% if locale == request.state.locale %}selected{% endif %}>{{ locale|upper }}</option>
-    {% endfor %}
-  </select>
-</form>
+
+<header class="site-header">
+  <a class="site-header__brand" href="/">
+    {% if config.logo_url %}
+      <img class="site-header__logo" src="{{ config.logo_url }}" alt="{{ config.organization_name }}">
+    {% else %}
+      <span class="site-header__org">{{ config.organization_name }}</span>
+    {% endif %}
+  </a>
+
+  {% if request.session.get('token') %}
+  <nav class="site-header__nav">
+    <a href="/"        class="site-header__nav-link {% if request.url.path == '/' %}site-header__nav-link--active{% endif %}">{{ t('home') }}</a>
+    <a href="/users"   class="site-header__nav-link {% if request.url.path.startswith('/users') %}site-header__nav-link--active{% endif %}">{{ t('users') }}</a>
+    <a href="/groups"  class="site-header__nav-link {% if request.url.path.startswith('/groups') %}site-header__nav-link--active{% endif %}">{{ t('groups') }}</a>
+    <a href="/test_smtp" class="site-header__nav-link {% if request.url.path.startswith('/test_smtp') %}site-header__nav-link--active{% endif %}">{{ t('test_smtp') }}</a>
+  </nav>
+  {% endif %}
+
+  <div class="site-header__right">
+    <form method="post" action="/set-locale" class="locale-selector">
+      <input type="hidden" name="next" value="{{ request.url.path }}">
+      <label for="locale-select">{{ t('language') }}</label>
+      <select id="locale-select" name="locale" onchange="this.form.submit()">
+        {% for loc in available_locales %}
+          <option value="{{ loc }}" {% if loc == request.state.locale %}selected{% endif %}>{{ loc | upper }}</option>
+        {% endfor %}
+      </select>
+    </form>
+
+    {% if request.session.get('token') %}
+    <a href="/logout" class="btn-logout">{{ t('logout') }}</a>
+    {% endif %}
+  </div>
 </header>
-<div class="content">{% block content %}{% endblock %}</div>
-</body></html>
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Environment / secrets
+.env
+*.env
+
+# Data files contain credentials — keep the directory but not the content
+data/mail_configs.json
+data/user_mail_map.csv
+data/data/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

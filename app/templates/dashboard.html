@@ -1,6 +1,28 @@
-
 {% extends 'base.html' %}
+{% block title %}{{ t('dashboard') }} — {{ config.organization_name }}{% endblock %}
 {% block content %}
-<h2>{{ t('dashboard') }}</h2>
-<p>{{ t('welcome') }}</p>
+<div class="page">
+  <div class="page-header">
+    <div class="page-header__title">{{ t('welcome') }}</div>
+    <div class="page-header__subtitle">{{ config.organization_name }}</div>
+  </div>
+
+  <div class="dash-grid">
+    <a href="/users/create" class="dash-card">
+      <div class="dash-card__icon">🎫</div>
+      <div class="dash-card__title">{{ t('create_user') }}</div>
+      <div class="dash-card__desc">Issue a new guest Wi-Fi pass and send credentials by email.</div>
+    </a>
+    <a href="/users" class="dash-card">
+      <div class="dash-card__icon">👥</div>
+      <div class="dash-card__title">{{ t('users') }}</div>
+      <div class="dash-card__desc">View and manage all active guest accounts.</div>
+    </a>
+    <a href="/groups" class="dash-card">
+      <div class="dash-card__icon">📋</div>
+      <div class="dash-card__title">{{ t('groups') }}</div>
+      <div class="dash-card__desc">Browse available access groups and their settings.</div>
+    </a>
+  </div>
+</div>
 {% endblock %}

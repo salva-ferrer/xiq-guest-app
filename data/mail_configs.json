@@ -2,13 +2,13 @@
   {
     "id": "smtp1",
     "name": "Default SMTP",
-    "host": "mail.aquivatunombre.es",
+    "host": "",
     "port": 587,
-    "username": "salva.ferrer@aquivatunombre.es",
-    "password": "verysecurepass",
+    "username": "",
+    "password": "",
     "use_tls": true,
-    "from_name": "Notifications",
-    "from_email": "salva.ferrer@avtn.es",
+    "from_name": "",
+    "from_email": "",
     "is_default": true
   }
 ]

@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}{{ t('page_title_confirm') }} — {{ config.organization_name }}{% endblock %}
+{% block content %}
+<div class="page page--narrow">
+  <div class="form-card">
+    <div class="form-card__title">{{ t('page_title_confirm') }}</div>
+    <div class="form-card__subtitle">{{ t('page_subtitle_confirm') }}</div>
+
+    {% if error %}
+    <div class="alert alert--warning">{{ error }}</div>
+    {% endif %}
+
+    <div class="review-card">
+      <div class="review-card__avatar-row">
+        <div class="review-card__avatar">{{ guest.guest_name[0] | upper }}</div>
+        <div>
+          <div class="review-card__name">{{ guest.guest_name }}</div>
+          <div class="review-card__email">{{ guest.email_address }}</div>
+        </div>
+      </div>
+
+      <div class="review-row">
+        <span class="review-row__label">{{ t('label_user_group') }}</span>
+        <span class="review-row__value">{{ guest.group_name }}</span>
+      </div>
+      <div class="review-row">
+        <span class="review-row__label">{{ t('label_organization') }}</span>
+        {% if guest.organization %}
+          <span class="review-row__value">{{ guest.organization }}</span>
+        {% else %}
+          <span class="review-row__empty">{{ t('label_not_provided') }}</span>
+        {% endif %}
+      </div>
+      <div class="review-row">
+        <span class="review-row__label">{{ t('label_visit_purpose') }}</span>
+        {% if guest.visit_purpose %}
+          <span class="review-row__value">{{ guest.visit_purpose }}</span>
+        {% else %}
+          <span class="review-row__empty">{{ t('label_not_provided') }}</span>
+        {% endif %}
+      </div>
+      <div class="review-row">
+        <span class="review-row__label">{{ t('label_phone') }}</span>
+        {% if guest.phone_number %}
+          <span class="review-row__value">{{ guest.phone_number }}</span>
+        {% else %}
+          <span class="review-row__empty">{{ t('label_not_provided') }}</span>
+        {% endif %}
+      </div>
+      <div class="review-row">
+        <span class="review-row__label">{{ t('label_description') }}</span>
+        {% if guest.description %}
+          <span class="review-row__value">{{ guest.description }}</span>
+        {% else %}
+          <span class="review-row__empty">{{ t('label_not_provided') }}</span>
+        {% endif %}
+      </div>
+      <div class="review-row">
+        <span class="review-row__label">{{ t('label_delivery') }}</span>
+        <span class="review-row__delivery">{{ guest.email_address }}</span>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <a href="/users/create/edit" class="btn btn--secondary">{{ t('btn_edit') }}</a>
+      <form method="post" action="/users/create/confirm" style="display:contents;">
+        <button type="submit" class="btn btn--primary">{{ t('btn_send') }}</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
